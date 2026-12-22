@@ -1,26 +1,30 @@
-# WeDo Marketing — AI Marketing Department
+# MarketingVibes — AI Marketing Department
 
 An AI-powered marketing operating system for businesses that need better marketing decisions and execution.
 
-The first working product slice is:
+## Product principle
+
+MarketingVibes is not a content generator or a dashboard of disconnected AI tools. Its operating cycle is:
+
+**Understand the business → Understand the market → Decide → Develop creative → Produce → Distribute → Measure → Improve**
+
+The first release is deliberately narrower: make one complete workflow work with real services before adding more modules.
+
+## First vertical slice
 
 **Business Profile → Products & Services → Business Brain → Campaign Concepts → Creative Brief**
-
-This repository starts cleanly from React + Vite and Firebase. It does not use mock login, pretend market research, or hardcoded AI responses.
-
-## Current MVP
 
 - Email/password authentication with Firebase Authentication.
 - Workspace creation and workspace-scoped data.
 - Business profile and product/service management.
-- Logo upload to Firebase Storage.
-- Persistent Business Brain generated from the business information provided by the owner.
+- Logo and product image uploads to Firebase Storage.
+- Persistent Business Brain generated from owner-provided business information.
 - Five distinct campaign concepts generated using the saved Business Brain.
 - Structured creative brief generated from a selected campaign concept.
 - AI usage metadata and activity records.
 - Firestore and Storage security rules for workspace isolation.
 
-Market Intelligence connectors, production generation, social publishing, analytics integrations, billing and autonomous execution are future phases.
+The Business Brain does not pretend that owner-provided details are external market research. Market Intelligence requires source-backed connectors and is planned after the vertical slice is verified.
 
 ## Stack
 
@@ -41,36 +45,17 @@ Market Intelligence connectors, production generation, social publishing, analyt
 7. Deploy functions and rules: `firebase deploy --only functions,firestore:rules,storage`.
 8. Start the frontend: `npm run dev`.
 
-See [docs/SETUP.md](docs/SETUP.md) for the full setup and deployment process.
+See [docs/SETUP.md](docs/SETUP.md) for configuration and [docs/ROADMAP.md](docs/ROADMAP.md) for the gated development sequence.
 
 ## Environment variables
 
-The `VITE_FIREBASE_*` values are the public Firebase web-app configuration. They are not authorization controls; Firestore and Storage rules enforce data access.
+The `VITE_FIREBASE_*` values are public Firebase web-app configuration. They are not authorization controls; Firestore and Storage rules enforce data access.
 
 **Never place OpenRouter keys in a `VITE_*` variable or frontend file.** Store the key with Firebase Functions secrets.
-
-## Project map
-
-```
-src/
-  components/       Application shell and shared UI
-  context/          Authentication and workspace state
-  lib/              Firebase and callable-function clients
-  pages/            Marketing HQ, Business Brain, Campaigns
-functions/
-  ai/               Provider adapters (OpenRouter)
-  lib/              Domain response validators
-  index.js          Authenticated callable workflows
-docs/
-  ARCHITECTURE.md
-  SETUP.md
-firestore.rules
-storage.rules
-```
 
 ## Quality checks
 
 - Frontend production build: `npm run build`
 - Server-side validator tests: `npm run test:functions`
 
-The application displays a configuration screen when Firebase is not configured. It does not silently replace real persistence or AI calls with fake data.
+The application displays an explicit configuration screen when Firebase is not configured. It does not silently replace real persistence or AI calls with fake data.

@@ -31,12 +31,12 @@ The Business Brain does not pretend that owner-provided details are external mar
 - React 18, Vite, JavaScript, React Router
 - Tailwind CSS and Lucide
 - Firebase Authentication, Cloud Firestore, Firebase Storage
-- Firebase Cloud Functions v2 (Node.js 20)
+- Firebase Cloud Functions v2 (Node.js 22)
 - OpenRouter (server-side only)
 
 ## Run locally
 
-1. Install Node.js 20 or later and Firebase CLI.
+1. Install Node.js 22 or later and Firebase CLI.
 2. Install dependencies: `npm install` and `npm --prefix functions install`.
 3. Copy `.env.example` to `.env.local` and fill in your Firebase Web App settings.
 4. In Firebase Console, enable Email/Password Authentication, create a Firestore database and enable Storage.

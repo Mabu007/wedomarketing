@@ -31,7 +31,7 @@ function ConfigurationScreen() {
           <code>FIREBASE_appId</code>
         </div>
         <p>Open Vercel → MarketingVibes → Settings → Environment Variables. Make sure all six are set for <strong>Production</strong>, then redeploy the latest commit.</p>
-        <div className="config-note"><AlertTriangle size={15} /> Never add the OpenRouter key to a VITE_ variable. It belongs in the Firebase Functions secret store for the current backend.</div>
+        <div className="config-note"><AlertTriangle size={15} /> Keep OPENROUTER_API_KEY and FIREBASE_SERVICE_ACCOUNT_BASE64 as server-only Vercel secrets. Never prefix either with VITE_.</div>
       </div>
     </div>
   );

@@ -21,7 +21,7 @@ The initial release must first prove a real end-to-end vertical slice:
 
 - **Web:** React 18, Vite, JavaScript, React Router, Tailwind CSS, Lucide.
 - **Identity/data/files:** Firebase Authentication, Cloud Firestore, Firebase Storage.
-- **Server:** Firebase Cloud Functions v2, Node.js 20.
+- **Server:** Firebase Cloud Functions v2, Node.js 22.
 - **AI gateway:** OpenRouter called only from Cloud Functions.
 
 ## Workspace isolation

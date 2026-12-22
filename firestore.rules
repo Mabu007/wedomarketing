@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(workspaceId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid));
+    }
+
+    function hasRole(workspaceId, roles) {
+      return isMember(workspaceId)
+        && get(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)).data.role in roles;
+    }
+
+    match /users/{userId}/workspaces/{workspaceId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    match /workspaces/{workspaceId} {
+      allow read: if isMember(workspaceId);
+      allow create, delete: if false;
+      allow update: if hasRole(workspaceId, ['owner', 'admin']);
+
+      match /members/{memberId} {
+        allow read: if isMember(workspaceId);
+        allow write: if false;
+      }
+
+      match /businessProfiles/{profileId} {
+        allow read: if isMember(workspaceId);
+        allow create, update: if hasRole(workspaceId, ['owner', 'admin', 'editor'])
+          && request.resource.data.keys().hasAll(['name', 'updatedAt']);
+        allow delete: if hasRole(workspaceId, ['owner', 'admin']);
+      }
+
+      match /products/{productId} {
+        allow read: if isMember(workspaceId);
+        allow create, update: if hasRole(workspaceId, ['owner', 'admin', 'editor']);
+        allow delete: if hasRole(workspaceId, ['owner', 'admin', 'editor']);
+      }
+
+      match /businessBrains/{brainId} {
+        allow read: if isMember(workspaceId);
+        allow create: if false;
+        allow update: if hasRole(workspaceId, ['owner', 'admin', 'editor']);
+        allow delete: if hasRole(workspaceId, ['owner', 'admin']);
+      }
+
+      match /campaigns/{campaignId} {
+        allow read: if isMember(workspaceId);
+        allow create, update: if hasRole(workspaceId, ['owner', 'admin', 'editor']);
+        allow delete: if hasRole(workspaceId, ['owner', 'admin']);
+      }
+
+      match /aiUsage/{usageId} {
+        allow read: if hasRole(workspaceId, ['owner', 'admin']);
+        allow write: if false;
+      }
+
+      match /activityLogs/{logId} {
+        allow read: if isMember(workspaceId);
+        allow write: if false;
+      }
+
+      match /{document=**} {
+        allow read, write: if false;
+      }
+    }
+  }
+}

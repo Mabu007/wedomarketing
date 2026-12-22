@@ -15,7 +15,26 @@ function LoadingScreen() {
 }
 
 function ConfigurationScreen() {
-  return <div className="config-screen"><div className="config-card"><div className="config-icon"><Settings2 size={22} /></div><span className="eyebrow">SETUP REQUIRED</span><h1>Connect your<br /><em>Firebase project.</em></h1><p>This repository is ready for configuration, but it cannot authenticate or persist workspace data until the Firebase web-app values are added.</p><ol><li>Copy <code>.env.example</code> to <code>.env.local</code>.</li><li>Paste the Firebase Web App configuration values.</li><li>Deploy the Cloud Functions and security rules.</li></ol><div className="config-note"><AlertTriangle size={15} /> No mock account or fake AI response is shown in place of a real connection.</div></div></div>;
+  return (
+    <div className="config-screen">
+      <div className="config-card">
+        <div className="config-icon"><Settings2 size={22} /></div>
+        <span className="eyebrow">VERCEL CONFIGURATION REQUIRED</span>
+        <h1>Connect your<br /><em>Firebase project.</em></h1>
+        <p>The frontend is deployed, but its Firebase Web App configuration is incomplete. MarketingVibes needs these values at Vercel build time before it can authenticate users or save workspace data.</p>
+        <div className="config-env-list">
+          <code>FIREBASE_API_KEY</code>
+          <code>FIREBASE_authDomain</code>
+          <code>FIREBASE_projectId</code>
+          <code>FIREBASE_storageBucket</code>
+          <code>FIREBASE_messagingSenderId</code>
+          <code>FIREBASE_appId</code>
+        </div>
+        <p>Open Vercel → MarketingVibes → Settings → Environment Variables. Make sure all six are set for <strong>Production</strong>, then redeploy the latest commit.</p>
+        <div className="config-note"><AlertTriangle size={15} /> Never add the OpenRouter key to a VITE_ variable. It belongs in the Firebase Functions secret store for the current backend.</div>
+      </div>
+    </div>
+  );
 }
 
 function WorkspaceGate() {

@@ -1,17 +1,21 @@
 # Architecture
 
-## MVP boundary
+## Product boundary
 
-The first release is a real vertical slice, not a mock dashboard:
+MarketingVibes is a connected marketing operating system, not a collection of independent AI tools. The intended cycle is:
 
-1. Firebase Authentication (email/password).
-2. Workspace creation through an authenticated Cloud Function.
-3. Workspace-scoped business profile and product persistence in Firestore.
-4. Image uploads to Firebase Storage.
-5. Business Brain generation through a server-side OpenRouter call.
-6. Five distinct campaign concepts generated from the saved business context.
-7. A selected concept expanded into a structured creative brief.
-8. Usage metadata and activity records saved with the workspace.
+1. Understand the business.
+2. Understand the market.
+3. Make marketing decisions.
+4. Develop creative ideas.
+5. Produce marketing assets.
+6. Distribute.
+7. Measure results.
+8. Improve.
+
+The initial release must first prove a real end-to-end vertical slice:
+
+**Business Profile → Products & Services → Business Brain → Campaign Concepts → Creative Brief**
 
 ## Runtime
 
@@ -50,15 +54,17 @@ The browser invokes callable Functions. Functions load only the business profile
 - The first release uses email/password authentication.
 - Product and logo image uploads are limited to 10 MB and image MIME types by Storage rules.
 - AI usage is capped at 80 callable AI requests per workspace per UTC day.
-- Market Intelligence, public-source collection, social publishing, paid ads, analytics connectors, teams/invitations and billing are not implemented yet.
+- Market Intelligence, production generation, social publishing, paid ads, analytics connectors, team invitations and billing are not implemented yet.
 - A campaign can be prepared and saved; publishing and external spending are not automated.
-- The app is deployable to Vercel for the frontend, with Firebase Functions deployed separately.
+- The Vercel frontend and Firebase backend deploy independently.
 
-## Next engineering increments
+## Non-negotiable engineering gates
 
-1. Add automated emulator tests for Firestore and Storage security rules.
-2. Add workspace switching and invitations/role management.
-3. Add campaign approval records and version history.
-4. Introduce provider adapters for image/video/audio generation.
-5. Add permitted market research connectors with source-level evidence.
-6. Add authorised publishing and analytics integrations.
+- Never label a feature live until the relevant provider is connected and a real request succeeds.
+- Keep API credentials server-side and isolate provider-specific code behind adapters.
+- Preserve evidence and provenance for market and analytics claims.
+- Require explicit approval for public publishing, external messages and advertising spend.
+- Keep the business owner in control of claims, offers and brand changes.
+- Treat provider failures, unavailable data and missing scopes as visible states.
+
+See [ROADMAP.md](ROADMAP.md) for the ordered development phases and acceptance criteria.

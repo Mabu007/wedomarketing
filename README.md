@@ -15,7 +15,7 @@ The first release is deliberately narrower: make one complete workflow work with
 **Business Profile → Products & Services → Business Brain → Campaign Concepts → Creative Brief**
 
 - Email/password authentication with Firebase Authentication.
-- Workspace creation and workspace-scoped data.
+- Atomic workspace creation and workspace-scoped data.
 - Business profile and product/service management.
 - Logo and product image uploads to Firebase Storage.
 - Persistent Business Brain generated from owner-provided business information.
@@ -31,31 +31,28 @@ The Business Brain does not pretend that owner-provided details are external mar
 - React 18, Vite, JavaScript, React Router
 - Tailwind CSS and Lucide
 - Firebase Authentication, Cloud Firestore, Firebase Storage
-- Firebase Cloud Functions v2 (Node.js 22)
+- Vercel Serverless Functions (Node.js)
+- Firebase Admin SDK for server-side token verification and privileged Firestore operations
 - OpenRouter (server-side only)
 
-## Run locally
+## Hosting and environment
 
-1. Install Node.js 22 or later and Firebase CLI.
-2. Install dependencies: `npm install` and `npm --prefix functions install`.
-3. Copy `.env.example` to `.env.local` and fill in your Firebase Web App settings.
-4. In Firebase Console, enable Email/Password Authentication, create a Firestore database and enable Storage.
-5. Set the server-side OpenRouter key: `firebase functions:secrets:set OPENROUTER_API_KEY`.
-6. From the Firebase CLI, select your project: `firebase use --add`.
-7. Deploy functions and rules: `firebase deploy --only functions,firestore:rules,storage`.
-8. Start the frontend: `npm run dev`.
+The frontend and AI API endpoints run on Vercel. Firebase provides authentication, database and file storage. Firebase Cloud Functions are not required by the active application.
 
-See [docs/SETUP.md](docs/SETUP.md) for configuration and [docs/ROADMAP.md](docs/ROADMAP.md) for the gated development sequence.
+Required server-only Vercel variables:
 
-## Environment variables
+- \`OPENROUTER_API_KEY\`
+- \`FIREBASE_SERVICE_ACCOUNT_BASE64\`
 
-The `VITE_FIREBASE_*` values are public Firebase web-app configuration. They are not authorization controls; Firestore and Storage rules enforce data access.
+Optional: \`OPENROUTER_MODEL\`, \`APP_URL\`.
 
-**Never place OpenRouter keys in a `VITE_*` variable or frontend file.** Store the key with Firebase Functions secrets.
+Never prefix server secrets with \`VITE_\`. The Firebase Web App config is public client configuration; Firestore and Storage rules plus server-side authorization enforce data access.
+
+See [docs/SETUP.md](docs/SETUP.md) for production configuration and [docs/ROADMAP.md](docs/ROADMAP.md) for the gated development sequence.
 
 ## Quality checks
 
-- Frontend production build: `npm run build`
-- Server-side validator tests: `npm run test:functions`
+- Frontend production build: \`npm run build\`
+- Server-side validation tests: \`npm run test:server\`
 
 The application displays an explicit configuration screen when Firebase is not configured. It does not silently replace real persistence or AI calls with fake data.

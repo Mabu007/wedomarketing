@@ -15,19 +15,46 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)).data.role in roles;
     }
 
+    function ownerBootstrapIsComplete(workspaceId) {
+      return existsAfter(/databases/$(database)/documents/workspaces/$(workspaceId))
+        && getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid
+        && existsAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)).data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)).data.role == 'owner'
+        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/workspaces/$(workspaceId))
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/workspaces/$(workspaceId)).data.workspaceId == workspaceId
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/workspaces/$(workspaceId)).data.role == 'owner';
+    }
+
     match /users/{userId}/workspaces/{workspaceId} {
       allow read: if signedIn() && request.auth.uid == userId;
-      allow write: if false;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.workspaceId == workspaceId
+        && request.resource.data.role == 'owner'
+        && ownerBootstrapIsComplete(workspaceId);
+      allow update, delete: if false;
     }
 
     match /workspaces/{workspaceId} {
       allow read: if isMember(workspaceId);
-      allow create, delete: if false;
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && ownerBootstrapIsComplete(workspaceId);
+      allow delete: if false;
       allow update: if hasRole(workspaceId, ['owner', 'admin']);
 
       match /members/{memberId} {
         allow read: if isMember(workspaceId);
-        allow write: if false;
+        allow create: if signedIn()
+          && memberId == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.role == 'owner'
+          && ownerBootstrapIsComplete(workspaceId);
+        allow update, delete: if false;
       }
 
       match /businessProfiles/{profileId} {

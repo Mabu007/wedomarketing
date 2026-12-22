@@ -8,7 +8,7 @@ export function WorkspaceProvider({ user, children }) {
   const [workspaces, setWorkspaces] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeWorkspaceId, setActiveWorkspaceId] = useState(() => {
-    try { return window.localStorage.getItem(`wedomarketing-workspace-${user.uid}`); }
+    try { return window.localStorage.getItem(`marketingvibes-workspace-${user.uid}`); }
     catch { return null; }
   });
 
@@ -32,7 +32,7 @@ export function WorkspaceProvider({ user, children }) {
 
   useEffect(() => {
     if (!user || !activeWorkspaceId) return;
-    try { window.localStorage.setItem(`wedomarketing-workspace-${user.uid}`, activeWorkspaceId); } catch {}
+    try { window.localStorage.setItem(`marketingvibes-workspace-${user.uid}`, activeWorkspaceId); } catch {}
   }, [user, activeWorkspaceId]);
 
   const activeWorkspace = workspaces.find((item) => item.id === activeWorkspaceId) || null;

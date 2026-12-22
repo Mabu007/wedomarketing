@@ -3,3 +3,9 @@
 .brain-edit-form { margin-top: 14px; }
 .brain-edit-form .field-label { margin-bottom: 11px; }
 .brain-edit-actions { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid #2b3140; }
+
+/* MarketingVibes brand lockup */
+.brand-name { font-size: 16px; letter-spacing: -.7px; white-space: nowrap; }
+.auth-mobile-brand strong { font-size: 18px; letter-spacing: -.7px; white-space: nowrap; }
+.nav-disabled { cursor: default; opacity: .48; }
+.nav-disabled:hover { color: #8e98aa; background: transparent; }

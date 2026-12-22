@@ -7,8 +7,8 @@ export async function generateStructured({ apiKey, model, system, user, maxToken
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
-      "HTTP-Referer": process.env.APP_URL || "https://wedomarketing.vercel.app",
-      "X-Title": "WeDo Marketing",
+      "HTTP-Referer": process.env.APP_URL || "https://marketingvibes-psi.vercel.app",
+      "X-Title": "MarketingVibes",
     },
     body: JSON.stringify({
       model: model || process.env.OPENROUTER_MODEL || DEFAULT_MODEL,
